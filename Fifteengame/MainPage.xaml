@@ -4,21 +4,37 @@
     xmlns="http://xamarin.com/schemas/2014/forms"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:Fifteengame">
-    <StackLayout>
-        <!--  Place new controls here  -->
-        <Label
-            HorizontalOptions="Center"
-            Text="Welcome to Xamarin.Forms!"
-            VerticalOptions="CenterAndExpand" />
+    <ContentPage.Padding>
+        <OnPlatform x:TypeArguments="Thickness"
+                    iOS="0, 20, 0, 0" />
+    </ContentPage.Padding>
 
-        <local:AdBanner
-            Margin="8"
-            Size="MediumRectangle"
-            VerticalOptions="CenterAndExpand" />
+    <ContentView SizeChanged="OnContainerSizeChanged">
+                
+        <StackLayout x:Name="stackLayout">
+            
+            <Button Text="Randomize"
+                    Clicked="OnRandomizeButtonClicked"
+                    HorizontalOptions="CenterAndExpand"
+                    VerticalOptions="CenterAndExpand" />
 
-        <local:AdBanner
-            Margin="8"
-            Size="Standardbanner"
-            VerticalOptions="CenterAndExpand" />
-    </StackLayout>
+            <AbsoluteLayout x:Name="absoluteLayout"
+                            BackgroundColor="White" />
+        
+            <!-- Balance out layout with invisible button. -->
+            <Button Text="Randomize"
+                    Opacity="0"
+                    HorizontalOptions="CenterAndExpand"
+                    VerticalOptions="CenterAndExpand" />
+            
+            <local:AdBanner
+                Margin="8"
+                Size="Standardbanner"
+                VerticalOptions="EndAndExpand" />
+            
+        
+            
+        </StackLayout>
+    </ContentView>
+    
 </ContentPage>

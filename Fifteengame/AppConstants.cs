@@ -1,10 +1,11 @@
-﻿using System;
-using Xamarin.Forms;
+﻿using Xamarin.Forms;
 
 namespace Fifteengame
 {
     public class AppConstants
     {
+        private static int _adCounter = -1;
+
         public static string AppId
         {
             get
@@ -13,6 +14,7 @@ namespace Fifteengame
                 {
                     case Device.Android:
                         return "ca-app-pub-5549664777890806~1359175053";
+
                     default:
                         return "ca-app-pub-5549664777890806~9821308370";
                 }
@@ -25,13 +27,13 @@ namespace Fifteengame
         /// <value>The banner identifier.</value>
         public static string BannerId
         {
-
             get
             {
                 switch (Device.RuntimePlatform)
                 {
                     case Device.Android:
                         return "ca-app-pub-5549664777890806/6912197713";
+
                     default:
                         return "ca-app-pub-5549664777890806/5793244089";
                 }
@@ -50,6 +52,7 @@ namespace Fifteengame
                 {
                     case Device.Android:
                         return "ca-app-pub-5549664777890806/5106848372";
+
                     default:
                         return "ca-app-pub-5549664777890806/6093940064";
                 }
@@ -68,8 +71,5 @@ namespace Fifteengame
                 return false;
             }
         }
-
-        private static int _adCounter = -1;
-
     }
 }

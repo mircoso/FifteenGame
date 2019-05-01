@@ -1,5 +1,4 @@
-﻿using System;
-namespace Fifteengame
+﻿namespace Fifteengame
 {
     public interface IAdInterstitial
     {

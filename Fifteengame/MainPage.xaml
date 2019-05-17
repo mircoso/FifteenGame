@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage
-    x:Class="Fifteengame.MainPage"
-    xmlns="http://xamarin.com/schemas/2014/forms"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:Fifteengame">
+<ContentPage x:Class="Fifteengame.MainPage"
+             xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Fifteengame">
     <ContentPage.Padding>
         <OnPlatform x:TypeArguments="Thickness"
                     iOS="0, 20, 0, 0" />
@@ -11,30 +10,45 @@
 
     <ContentView SizeChanged="OnContainerSizeChanged">
                 
-        <StackLayout x:Name="stackLayout">
+        <StackLayout x:Name="stackLayout" VerticalOptions="FillAndExpand">
+                <Grid>
+                    <Grid.RowDefinitions>  
+                        <RowDefinition Height="Auto" />    
+                        <RowDefinition Height="*" />    
+                        <RowDefinition Height="Auto" />  
+                    </Grid.RowDefinitions>    
+                    
+                    <Label Text="Fifteen Game" HorizontalTextAlignment="Center" />
+                    
+                
+                <StackLayout Grid.Row="1" VerticalOptions="FillAndExpand">
+                
+                    <Button Text="Game"
+                        Grid.Row="1"
+                        Clicked="OnNextPageButtonClicked" />
+                    
+                    <Button Text="Setting"
+                        Grid.Row="2"
+                        Clicked="OnStartButtonClicked" />
+                    
+                    <Button Text="Hit score"
+                        Grid.Row="3"
+                        Clicked="OnStartButtonClicked" />
+                    
+                </StackLayout>
+                
+                    <local:AdBanner 
+                        Grid.Row="2"
+                    HeightRequest="80"
+                        VerticalOptions="EndAndExpand"
+                        BackgroundColor="White"
+                        Size="MediumRectangle" />
             
-            <Button Text="Randomize"
-                    Clicked="OnRandomizeButtonClicked"
-                    HorizontalOptions="CenterAndExpand"
-                    VerticalOptions="CenterAndExpand" />
+                </Grid>
+                
 
-            <AbsoluteLayout x:Name="absoluteLayout"
-                            BackgroundColor="White" />
-        
-            <!-- Balance out layout with invisible button. -->
-            <Button Text="Randomize"
-                    Opacity="0"
-                    HorizontalOptions="CenterAndExpand"
-                    VerticalOptions="CenterAndExpand" />
-            
-            <local:AdBanner
-                Margin="8"
-                Size="Standardbanner"
-                VerticalOptions="EndAndExpand" />
-            
-        
-            
         </StackLayout>
+        
     </ContentView>
     
 </ContentPage>

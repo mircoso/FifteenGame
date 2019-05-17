@@ -19,6 +19,7 @@
   <ItemGroup>
     <Folder Include="Resources\" />
     <Folder Include="Resources\Tema1\" />
+    <Folder Include="Views\" />
   </ItemGroup>
   <ItemGroup>
     <None Remove="Resources\Tema1\1.png" />

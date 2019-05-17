@@ -7,13 +7,13 @@ using Android.App;
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
 [assembly: AssemblyTitle("Fifteengame.Android")]
-[assembly: AssemblyDescription("")]
+[assembly: AssemblyDescription("Fifteengame")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("")]
+[assembly: AssemblyCompany("MIRCOSO.COM")]
 [assembly: AssemblyProduct("Fifteengame.Android")]
 [assembly: AssemblyCopyright("Copyright ©  2014")]
 [assembly: AssemblyTrademark("")]
-[assembly: AssemblyCulture("")]
+[assembly: AssemblyCulture("IT")]
 [assembly: ComVisible(false)]
 
 // Version information for an assembly consists of the following four values:

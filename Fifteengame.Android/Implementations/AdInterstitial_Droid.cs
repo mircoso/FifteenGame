@@ -22,7 +22,9 @@ namespace Fifteengame.Droid.DependencyServices
         void LoadAd()
         {
             var requestbuilder = new AdRequest.Builder();
-            requestbuilder.AddTestDevice("7C6065FFD9479FC78EDC7CD2E55561F8");
+            //requestbuilder.AddTestDevice("7C6065FFD9479FC78EDC7CD2E55561F8");
+            //requestbuilder.AddTestDevice("A227FC67676645C5065200441BD69135"); //Elena
+            //B5466DC44BAA086BCAA40DF20686E8B2 //ìIvan
             _interstitialAd.LoadAd(requestbuilder.Build());
         }
 

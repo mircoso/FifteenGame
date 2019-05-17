@@ -19,13 +19,13 @@ namespace Fifteengame
         async void OnNextPageButtonClicked(object sender, EventArgs e)
         {
             // Page appearance not animated
-            await Navigation.PushAsync(new PlayView());
+            //await Navigation.PushAsync(new PlayView());
         }
 
         void OnStartButtonClicked(object sender, EventArgs args)
         {
              DependencyService.Get<IAdInterstitial>().ShowAd();
-            NavigationPage.(new MainPage());
+            //NavigationPage.(new MainPage());
         }
     }
 }

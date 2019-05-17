@@ -1,54 +1,57 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage x:Class="Fifteengame.MainPage"
-             xmlns="http://xamarin.com/schemas/2014/forms"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:local="clr-namespace:Fifteengame">
+<ContentPage
+    x:Class="Fifteengame.MainPage"
+    xmlns="http://xamarin.com/schemas/2014/forms"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Fifteengame">
     <ContentPage.Padding>
-        <OnPlatform x:TypeArguments="Thickness"
-                    iOS="0, 20, 0, 0" />
+        <OnPlatform x:TypeArguments="Thickness" iOS="0, 20, 0, 0" />
     </ContentPage.Padding>
+    <!--  SizeChanged="OnContainerSizeChanged"  -->
+    <ContentView>
 
-    <ContentView SizeChanged="OnContainerSizeChanged">
-                
         <StackLayout x:Name="stackLayout" VerticalOptions="FillAndExpand">
-                <Grid>
-                    <Grid.RowDefinitions>  
-                        <RowDefinition Height="Auto" />    
-                        <RowDefinition Height="*" />    
-                        <RowDefinition Height="Auto" />  
-                    </Grid.RowDefinitions>    
-                    
-                    <Label Text="Fifteen Game" HorizontalTextAlignment="Center" />
-                    
-                
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Label HorizontalTextAlignment="Center" Text="Fifteen Game" />
+
+
                 <StackLayout Grid.Row="1" VerticalOptions="FillAndExpand">
-                
-                    <Button Text="Game"
+
+                    <Button
                         Grid.Row="1"
-                        Clicked="OnNextPageButtonClicked" />
-                    
-                    <Button Text="Setting"
+                        Clicked="OnNextPageButtonClicked"
+                        Text="Game" />
+
+                    <Button
                         Grid.Row="2"
-                        Clicked="OnStartButtonClicked" />
-                    
-                    <Button Text="Hit score"
+                        Clicked="OnStartButtonClicked"
+                        Text="Setting" />
+
+                    <Button
                         Grid.Row="3"
-                        Clicked="OnStartButtonClicked" />
-                    
+                        Clicked="OnStartButtonClicked"
+                        Text="Hit score" />
+
                 </StackLayout>
-                
-                    <local:AdBanner 
-                        Grid.Row="2"
+
+                <local:AdBanner
+                    Grid.Row="2"
+                    BackgroundColor="White"
                     HeightRequest="80"
-                        VerticalOptions="EndAndExpand"
-                        BackgroundColor="White"
-                        Size="MediumRectangle" />
-            
-                </Grid>
-                
+                    Size="MediumRectangle"
+                    VerticalOptions="EndAndExpand" />
+
+            </Grid>
+
 
         </StackLayout>
-        
+
     </ContentView>
-    
+
 </ContentPage>

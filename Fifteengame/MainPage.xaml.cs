@@ -16,16 +16,25 @@ namespace Fifteengame
             InitializeComponent();
         }
 
-        async void OnNextPageButtonClicked(object sender, EventArgs e)
+        void OnGameButtonClicked(object sender, EventArgs args)
         {
-            // Page appearance not animated
-            //await Navigation.PushAsync(new PlayView());
+            DependencyService.Get<IAdInterstitial>().ShowAd();
+            Navigation.PushAsync(new GamePage());
         }
 
-        void OnStartButtonClicked(object sender, EventArgs args)
+        void OnSettingButtonClicked(object sender, EventArgs args)
         {
-             DependencyService.Get<IAdInterstitial>().ShowAd();
-            //NavigationPage.(new MainPage());
+            Navigation.PushAsync(new SettingPage());
+        }
+
+        void OnHitScoreButtonClicked(object sender, EventArgs args)
+        {
+            Navigation.PushAsync(new HitScorePage());
+        }
+
+        void OnAboutButtonClicked(object sender, EventArgs args)
+        {
+            Navigation.PushAsync(new AboutPage());
         }
     }
 }

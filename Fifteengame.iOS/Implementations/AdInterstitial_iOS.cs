@@ -22,7 +22,7 @@ namespace Fifteengame.iOS
             interstitial = new Interstitial(AppConstants.InterstitialAdId);
 
             var request = Request.GetDefaultRequest();
-            request.TestDevices = new string[] { "29fd4f531bbf06d378fb29a9690c83f1", "GADSimulator" };
+            //request.TestDevices = new string[] { "29fd4f531bbf06d378fb29a9690c83f1", "GADSimulator" };
             interstitial.LoadRequest(request);
         }
 

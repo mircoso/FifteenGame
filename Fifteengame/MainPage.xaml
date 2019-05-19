@@ -7,51 +7,46 @@
     <ContentPage.Padding>
         <OnPlatform x:TypeArguments="Thickness" iOS="0, 20, 0, 0" />
     </ContentPage.Padding>
-    <!--  SizeChanged="OnContainerSizeChanged"  -->
+    
     <ContentView>
+        <Grid VerticalOptions="FillAndExpand">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
 
-        <StackLayout x:Name="stackLayout" VerticalOptions="FillAndExpand">
-            <Grid>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="*" />
-                    <RowDefinition Height="Auto" />
-                </Grid.RowDefinitions>
+            <Label HorizontalTextAlignment="Center"
+                   VerticalOptions="StartAndExpand"
+                   Text="Fifteen Game" />
 
-                <Label HorizontalTextAlignment="Center" Text="Fifteen Game" />
+            <StackLayout Grid.Row="1" VerticalOptions="FillAndExpand">
 
+                <Button
+                    Text="Game"
+                    Clicked="OnGameButtonClicked" />
 
-                <StackLayout Grid.Row="1" VerticalOptions="FillAndExpand">
+                <Button
+                    Text="Setting"
+                    Clicked="OnSettingButtonClicked" />
 
-                    <Button
-                        Grid.Row="1"
-                        Clicked="OnNextPageButtonClicked"
-                        Text="Game" />
+                <Button
+                    Text="Hit score"
+                    Clicked="OnHitScoreButtonClicked" />
+                    
+                <Button
+                    Text="About"
+                    Clicked="OnAboutButtonClicked" />
 
-                    <Button
-                        Grid.Row="2"
-                        Clicked="OnStartButtonClicked"
-                        Text="Setting" />
+            </StackLayout>
 
-                    <Button
-                        Grid.Row="3"
-                        Clicked="OnStartButtonClicked"
-                        Text="Hit score" />
+            <local:AdBanner
+                Grid.Row="2"
+                BackgroundColor="White"
+                Size="Standardbanner"
+                VerticalOptions="EndAndExpand" />
 
-                </StackLayout>
-
-                <local:AdBanner
-                    Grid.Row="2"
-                    BackgroundColor="White"
-                    HeightRequest="80"
-                    Size="MediumRectangle"
-                    VerticalOptions="EndAndExpand" />
-
-            </Grid>
-
-
-        </StackLayout>
-
+        </Grid>
     </ContentView>
 
 </ContentPage>

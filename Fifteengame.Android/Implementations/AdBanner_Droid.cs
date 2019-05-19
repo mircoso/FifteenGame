@@ -106,10 +106,8 @@ namespace Fifteengame.Droid.CustomRenders
                 var requestbuilder = new AdRequest.Builder();
                 //requestbuilder.AddTestDevice("7C6065FFD9479FC78EDC7CD2E55561F8");
 
-#if !DEBUG
                 adView.LoadAd(requestbuilder.Build());
                 e.NewElement.HeightRequest = GetSmartBannerDpHeight();
-#endif
 
                 SetNativeControl(adView);
 

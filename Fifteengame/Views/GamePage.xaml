@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Fifteengame"
+             x:Class="Fifteengame.Views.GamePage">
+    
+    <ContentView SizeChanged="OnContainerSizeChanged">
+                
+        <StackLayout x:Name="stackLayout" VerticalOptions="FillAndExpand">
+            
+            <ScrollView>
+                
+                <Grid VerticalOptions="FillAndExpand">
+                    
+                    <Grid.RowDefinitions> 
+                        <RowDefinition Height="Auto" />    
+                        <RowDefinition Height="Auto" />    
+                        <RowDefinition Height="Auto" />  
+                        <RowDefinition Height="Auto" />    
+                    </Grid.RowDefinitions>    
+                    
+                    <Button Text="Start"
+                        Grid.Row="1"
+                        Clicked="OnRandomizeButtonClicked"
+                        HorizontalOptions="CenterAndExpand"
+                            VerticalOptions="StartAndExpand"/>
+                    
+                    
+                    <AbsoluteLayout x:Name="absoluteLayout"
+                            VerticalOptions="StartAndExpand"
+                        Grid.Row="2"
+                        BackgroundColor="White" />
+                    
+                    <!-- Balance out layout with invisible button. -->
+                    <Button Text="Start"
+                            VerticalOptions="StartAndExpand"
+                        BackgroundColor="White"
+                        Grid.Row="3"
+                        Opacity="0" />
+            
+                    <local:AdBanner 
+                        Grid.Row="4"
+                            VerticalOptions="EndAndExpand"
+                        BackgroundColor="White"
+                        Size="MediumRectangle" />
+            
+                </Grid>
+                
+            </ScrollView>
+            
+        </StackLayout>
+        
+    </ContentView>
+</ContentPage>

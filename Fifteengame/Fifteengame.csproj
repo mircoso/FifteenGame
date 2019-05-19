@@ -15,6 +15,7 @@
     <PackageReference Include="Xamarin.Essentials" Version="1.0.1" />
     <PackageReference Include="Newtonsoft.Json" Version="12.0.2" />
     <PackageReference Include="Autofac" Version="4.9.2" />
+    <PackageReference Include="Telerik.UI.for.Xamarin" Version="2019.2.513.1" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Resources\" />
@@ -29,7 +30,6 @@
     <None Remove="Resources\Tema1\13.png" />
     <None Remove="Resources\Tema1\14.png" />
     <None Remove="Resources\Tema1\15.png" />
-    <None Remove="Resources\Tema1\2.png" />
     <None Remove="Resources\Tema1\3.png" />
     <None Remove="Resources\Tema1\4.png" />
     <None Remove="Resources\Tema1\5.png" />
@@ -37,6 +37,16 @@
     <None Remove="Resources\Tema1\7.png" />
     <None Remove="Resources\Tema1\8.png" />
     <None Remove="Resources\Tema1\9.png" />
+    <None Remove="Resources\Tema1\2.png" />
+    <None Remove="Resources\Tema1\16.png" />
+    <None Remove="Resources\Tema1\17.png" />
+    <None Remove="Resources\Tema1\18.png" />
+    <None Remove="Resources\Tema1\19.png" />
+    <None Remove="Resources\Tema1\20.png" />
+    <None Remove="Resources\Tema1\21.png" />
+    <None Remove="Resources\Tema1\22.png" />
+    <None Remove="Resources\Tema1\23.png" />
+    <None Remove="Resources\Tema1\24.png" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Resources\Tema1\1.png" />
@@ -46,7 +56,6 @@
     <EmbeddedResource Include="Resources\Tema1\13.png" />
     <EmbeddedResource Include="Resources\Tema1\14.png" />
     <EmbeddedResource Include="Resources\Tema1\15.png" />
-    <EmbeddedResource Include="Resources\Tema1\2.png" />
     <EmbeddedResource Include="Resources\Tema1\3.png" />
     <EmbeddedResource Include="Resources\Tema1\4.png" />
     <EmbeddedResource Include="Resources\Tema1\5.png" />
@@ -54,5 +63,15 @@
     <EmbeddedResource Include="Resources\Tema1\7.png" />
     <EmbeddedResource Include="Resources\Tema1\8.png" />
     <EmbeddedResource Include="Resources\Tema1\9.png" />
+    <EmbeddedResource Include="Resources\Tema1\2.png" />
+    <EmbeddedResource Include="Resources\Tema1\16.png" />
+    <EmbeddedResource Include="Resources\Tema1\17.png" />
+    <EmbeddedResource Include="Resources\Tema1\18.png" />
+    <EmbeddedResource Include="Resources\Tema1\19.png" />
+    <EmbeddedResource Include="Resources\Tema1\21.png" />
+    <EmbeddedResource Include="Resources\Tema1\20.png" />
+    <EmbeddedResource Include="Resources\Tema1\22.png" />
+    <EmbeddedResource Include="Resources\Tema1\23.png" />
+    <EmbeddedResource Include="Resources\Tema1\24.png" />
   </ItemGroup>
 </Project>

@@ -6,12 +6,10 @@ namespace Fifteengame
 {
     public class Tile
     {
-        public Tile(int row, int col)
+        public Tile(int row, int col, int n)
         {
             Row = row;
             Col = col;
-
-            int c = (row * 4) + (col + 1);
 
             TileView = new ContentView
             {
@@ -20,7 +18,7 @@ namespace Fifteengame
                 // Get the bitmap for each tile 
                 Content = new Image
                 {
-                    Source = ImageSource.FromResource(string.Format("Fifteengame.Resources.Tema1.{0}.png", c)),
+                    Source = ImageSource.FromResource(string.Format("Fifteengame.Resources.Tema1.{0}.png", n)),
                     VerticalOptions = LayoutOptions.CenterAndExpand,
                     HorizontalOptions = LayoutOptions.CenterAndExpand
                 }

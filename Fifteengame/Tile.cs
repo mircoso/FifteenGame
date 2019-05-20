@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Xamarin.Forms;
 
 namespace Fifteengame
@@ -15,7 +14,7 @@ namespace Fifteengame
             {
                 Padding = new Thickness(1),
 
-                // Get the bitmap for each tile 
+                // Get the bitmap for each tile
                 Content = new Image
                 {
                     Source = ImageSource.FromResource(string.Format("Fifteengame.Resources.Tema1.{0}.png", n)),
@@ -30,9 +29,9 @@ namespace Fifteengame
 
         public static Dictionary<View, Tile> Dictionary { get; } = new Dictionary<View, Tile>();
 
-        public int Row { set; get; }
-
         public int Col { set; get; }
+
+        public int Row { set; get; }
 
         public View TileView { private set; get; }
     }

@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Threading.Tasks;
 using Xamarin.Forms;
 
@@ -7,19 +6,25 @@ namespace Fifteengame.Views
 {
     public partial class GamePage : ContentPage
     {
-        // Number of tiles horizontally and vertically,
-        //  fixed based on available bitmaps
-        int NUM = 4;
-
-        // Array of tiles
-        Tile[,] tiles = new Tile[4, 4];
+        private int emptyCol = 0;
 
         // Empty row and column
-        int emptyRow = 0;
-        int emptyCol = 0;
+        private int emptyRow = 0;
 
-        double tileSize;
-        bool isBusy;
+        private bool isBusy;
+
+        // Number of tiles horizontally and vertically,
+        //  fixed based on available bitmaps
+        private int NUM = 4;
+
+        // Array of tiles
+        private Tile[,] tiles = new Tile[4, 4];
+
+        private double tileSize;
+
+        private DateTime startGame;
+        private int score = 0;
+        private bool startPlayGame = false;
 
         public GamePage()
         {
@@ -37,9 +42,11 @@ namespace Fifteengame.Views
                 case 1:
                     NUM = 4;
                     break;
+
                 case 2:
                     NUM = 5;
                     break;
+
                 case 0:
                 default:
                     NUM = 3;
@@ -77,7 +84,34 @@ namespace Fifteengame.Views
             }
         }
 
-        void OnContainerSizeChanged(object sender, EventArgs args)
+        private async Task AnimateTile(int row, int col, int newRow, int newCol, uint length)
+        {
+            // The tile to be animated.
+            Tile tile = tiles[row, col];
+            View tileView = tile.TileView;
+
+            // The destination rectangle.
+            Rectangle rect = new Rectangle(emptyCol * tileSize,
+                                           emptyRow * tileSize,
+                                           tileSize,
+                                           tileSize);
+
+            // Animate it!
+            await tileView.LayoutTo(rect, length);
+
+            // Set layout bounds to same Rectangle.
+            AbsoluteLayout.SetLayoutBounds(tileView, rect);
+
+            // Set several variables and properties for new layout.
+            tiles[newRow, newCol] = tile;
+            tile.Row = newRow;
+            tile.Col = newCol;
+            tiles[row, col] = null;
+            emptyRow = row;
+            emptyCol = col;
+        }
+
+        private void OnContainerSizeChanged(object sender, EventArgs args)
         {
             View container = (View)sender;
             double width = container.Width;
@@ -107,7 +141,36 @@ namespace Fifteengame.Views
             }
         }
 
-        async void OnTileTapped(object sender, EventArgs args)
+        private async void OnRandomizeButtonClicked(object sender, EventArgs args)
+        {
+            Button button = (Button)sender;
+            button.IsEnabled = false;
+            Random rand = new Random();
+
+            isBusy = true;
+
+            // Simulate some fast crazy taps.
+            for (int i = 0; i < 20; i++)
+            {
+                await ShiftIntoEmpty(rand.Next(NUM), emptyCol, 5);
+                await ShiftIntoEmpty(emptyRow, rand.Next(NUM), 5);
+            }
+            button.IsEnabled = true;
+
+            startGame = DateTime.Now;
+            score = 0;
+            startPlayGame = true;
+
+            Device.StartTimer(TimeSpan.FromSeconds(1), () => {
+                lblTimer.Text = $"{DateTime.Now.Subtract(startGame).Duration().ToString()}";
+                score--;
+                return startPlayGame;
+            });
+
+            isBusy = false;
+        }
+
+        private async void OnTileTapped(object sender, EventArgs args)
         {
             if (isBusy)
                 return;
@@ -118,10 +181,37 @@ namespace Fifteengame.Views
             Tile tappedTile = Tile.Dictionary[tileView];
 
             await ShiftIntoEmpty(tappedTile.Row, tappedTile.Col);
+
+            //Control result
+            startPlayGame = false;
+
+            string action = await DisplayActionSheet("Game Completed,", "New Game", "Menu", "Setting", "Hit score", "About");
+
+            //Toast.MakeText(ApplicationContext, message, ToastLength.Long).Show();
+
+            switch (action)
+            {
+                case "New Game":
+                    OnRandomizeButtonClicked(null, null);
+                    break;
+                case "Menu":
+                    await Navigation.PopAsync();
+                    break;
+                case "Setting":
+                    await Navigation.PushAsync(new SettingPage());
+                    break;
+                case "Hit score":
+                    await Navigation.PushAsync(new HitScorePage());
+                    break;
+                case "About":
+                    await Navigation.PushAsync(new AboutPage());
+                    break;
+            }
+
             isBusy = false;
         }
 
-        async Task ShiftIntoEmpty(int tappedRow, int tappedCol, uint length = 100)
+        private async Task ShiftIntoEmpty(int tappedRow, int tappedCol, uint length = 100)
         {
             // Shift columns.
             if (tappedRow == emptyRow && tappedCol != emptyCol)
@@ -147,54 +237,6 @@ namespace Fifteengame.Views
                     await AnimateTile(row, emptyCol, emptyRow, emptyCol, length);
                 }
             }
-        }
-
-        async Task AnimateTile(int row, int col, int newRow, int newCol, uint length)
-        {
-            // The tile to be animated.
-            Tile tile = tiles[row, col];
-            View tileView = tile.TileView;
-
-            // The destination rectangle.
-            Rectangle rect = new Rectangle(emptyCol * tileSize,
-                                           emptyRow * tileSize,
-                                           tileSize,
-                                           tileSize);
-
-            // Animate it!
-            await tileView.LayoutTo(rect, length);
-
-            // Set layout bounds to same Rectangle.
-            AbsoluteLayout.SetLayoutBounds(tileView, rect);
-
-            // Set several variables and properties for new layout.
-            tiles[newRow, newCol] = tile;
-            tile.Row = newRow;
-            tile.Col = newCol;
-            tiles[row, col] = null;
-            emptyRow = row;
-            emptyCol = col;
-        }
-
-        async void OnRandomizeButtonClicked(object sender, EventArgs args)
-        {
-            DependencyService.Get<IAdInterstitial>().ShowAd();
-
-            Button button = (Button)sender;
-            button.IsEnabled = false;
-            Random rand = new Random();
-
-            isBusy = true;
-
-            // Simulate some fast crazy taps.
-            for (int i = 0; i < 20; i++)
-            {
-                await ShiftIntoEmpty(rand.Next(NUM), emptyCol, 5);
-                await ShiftIntoEmpty(emptyRow, rand.Next(NUM), 5);
-            }
-            button.IsEnabled = true;
-
-            isBusy = false;
         }
     }
 }

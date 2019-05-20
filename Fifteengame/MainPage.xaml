@@ -7,7 +7,7 @@
     <ContentPage.Padding>
         <OnPlatform x:TypeArguments="Thickness" iOS="0, 20, 0, 0" />
     </ContentPage.Padding>
-    
+
     <ContentView>
         <Grid VerticalOptions="FillAndExpand">
             <Grid.RowDefinitions>
@@ -16,27 +16,20 @@
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-            <Label HorizontalTextAlignment="Center"
-                   VerticalOptions="StartAndExpand"
-                   Text="Fifteen Game" />
+            <Label
+                HorizontalTextAlignment="Center"
+                Text="Fifteen Game"
+                VerticalOptions="StartAndExpand" />
 
             <StackLayout Grid.Row="1" VerticalOptions="FillAndExpand">
 
-                <Button
-                    Text="Game"
-                    Clicked="OnGameButtonClicked" />
+                <Button Clicked="OnGameButtonClicked" Text="Game" />
 
-                <Button
-                    Text="Setting"
-                    Clicked="OnSettingButtonClicked" />
+                <Button Clicked="OnSettingButtonClicked" Text="Setting" />
 
-                <Button
-                    Text="Hit score"
-                    Clicked="OnHitScoreButtonClicked" />
-                    
-                <Button
-                    Text="About"
-                    Clicked="OnAboutButtonClicked" />
+                <Button Clicked="OnHitScoreButtonClicked" Text="Hit score" />
+
+                <Button Clicked="OnAboutButtonClicked" Text="About" />
 
             </StackLayout>
 

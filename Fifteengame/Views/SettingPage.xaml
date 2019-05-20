@@ -1,10 +1,11 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<ContentPage xmlns="http://xamarin.com/schemas/2014/forms" 
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
-             xmlns:telerikInput="clr-namespace:Telerik.XamarinForms.Input;assembly=Telerik.XamarinForms.Input"
-             xmlns:telerikPrimitives="clr-namespace:Telerik.XamarinForms.Primitives;assembly=Telerik.XamarinForms.Primitives"
-             xmlns:local="clr-namespace:Fifteengame"
-             x:Class="Fifteengame.Views.SettingPage">
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="Fifteengame.Views.SettingPage"
+    xmlns="http://xamarin.com/schemas/2014/forms"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Fifteengame"
+    xmlns:telerikInput="clr-namespace:Telerik.XamarinForms.Input;assembly=Telerik.XamarinForms.Input"
+    xmlns:telerikPrimitives="clr-namespace:Telerik.XamarinForms.Primitives;assembly=Telerik.XamarinForms.Primitives">
     <ContentPage.Padding>
         <OnPlatform x:TypeArguments="Thickness" iOS="0, 20, 0, 0" />
     </ContentPage.Padding>
@@ -16,27 +17,31 @@
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-            <Label HorizontalTextAlignment="Center"
-                   VerticalOptions="StartAndExpand"
-                   Text="Setting" />
+            <Label
+                HorizontalTextAlignment="Center"
+                Text="Setting"
+                VerticalOptions="StartAndExpand" />
 
             <StackLayout Grid.Row="1" VerticalOptions="FillAndExpand">
-            
-                <telerikPrimitives:RadBorder Padding="8" BorderColor="CornflowerBlue" CornerRadius="16">
+
+                <telerikPrimitives:RadBorder
+                    Padding="8"
+                    BorderColor="CornflowerBlue"
+                    CornerRadius="16">
                     <StackLayout>
-                        <Label Text="Level" HorizontalOptions="CenterAndExpand" />
-                        <telerikInput:RadSegmentedControl x:Name="segmentControl"
-                                          ItemsSource="{Binding Categories}"
-                                          SelectedIndex="{Binding SelectedCategory}"
-                                          SelectedSegmentTextColor="White"
-                                          SelectedSegmentBackgroundColor="CornflowerBlue"                                
-                                          HeightRequest="60"
-                                          VerticalOptions="Start"
-                                          SelectionChanged="OnSelectionChanged">
-                        </telerikInput:RadSegmentedControl>
+                        <Label HorizontalOptions="CenterAndExpand" Text="Level" />
+                        <telerikInput:RadSegmentedControl
+                            x:Name="segmentControl"
+                            HeightRequest="60"
+                            ItemsSource="{Binding Categories}"
+                            SelectedIndex="{Binding SelectedCategory}"
+                            SelectedSegmentBackgroundColor="CornflowerBlue"
+                            SelectedSegmentTextColor="White"
+                            SelectionChanged="OnSelectionChanged"
+                            VerticalOptions="Start" />
                     </StackLayout>
                 </telerikPrimitives:RadBorder>
-                
+
             </StackLayout>
 
             <local:AdBanner

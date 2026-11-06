@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Fifteengame.Views.AboutPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:Fifteengame.Controls"
+    Title="About">
+
+    <Grid RowDefinitions="*,Auto">
+        <VerticalStackLayout
+            Padding="32"
+            Spacing="12"
+            VerticalOptions="Center">
+            <Label
+                FontAttributes="Bold"
+                FontSize="24"
+                HorizontalTextAlignment="Center"
+                Text="Fifteen Game" />
+            <Label x:Name="versionLabel" HorizontalTextAlignment="Center" />
+            <Label HorizontalTextAlignment="Center" Text="Thanks to Mircoso Developer" />
+        </VerticalStackLayout>
+
+        <controls:AdBannerView Grid.Row="1" />
+    </Grid>
+</ContentPage>

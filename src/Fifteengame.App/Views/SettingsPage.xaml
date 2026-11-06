@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Fifteengame.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:Fifteengame.Controls"
+    xmlns:vm="clr-namespace:Fifteengame.ViewModels"
+    Title="Settings"
+    x:DataType="vm:SettingsViewModel">
+
+    <Grid RowDefinitions="*,Auto">
+        <Border
+            Margin="16"
+            Padding="16"
+            Stroke="CornflowerBlue"
+            StrokeShape="RoundRectangle 16"
+            VerticalOptions="Start">
+            <VerticalStackLayout
+                BindableLayout.ItemsSource="{Binding Options}"
+                RadioButtonGroup.GroupName="difficulty"
+                RadioButtonGroup.SelectedValue="{Binding Difficulty}"
+                Spacing="4">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:DifficultyOption">
+                        <RadioButton Content="{Binding Name}" Value="{Binding Value}" />
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </Border>
+
+        <controls:AdBannerView Grid.Row="1" />
+    </Grid>
+</ContentPage>

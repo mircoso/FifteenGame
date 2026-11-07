@@ -35,6 +35,9 @@ class _GamePageState extends State<GamePage> {
     _ticker?.cancel();
     try {
       await widget.services.ads.beforeGameStart();
+    } catch (e) {
+      // An ad problem must never block the game.
+      debugPrint('Interstitial error: $e');
     } finally {
       _starting = false;
     }

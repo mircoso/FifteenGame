@@ -4,7 +4,6 @@ import 'package:fifteen_game/src/core/difficulty.dart';
 import 'package:fifteen_game/src/core/game_settings.dart';
 import 'package:fifteen_game/src/core/high_scores.dart';
 import 'package:fifteen_game/src/core/key_value_store.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

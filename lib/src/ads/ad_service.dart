@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'ad_config.dart';
@@ -61,18 +61,39 @@ class AdService {
     _interstitial = null;
 
     final closed = Completer<void>();
-    void finish(InterstitialAd ad) {
+    late final AppLifecycleListener lifecycle;
+    void finish() {
+      if (closed.isCompleted) return;
+      lifecycle.dispose();
       ad.dispose();
       _loadInterstitial();
-      if (!closed.isCompleted) closed.complete();
+      closed.complete();
     }
 
-    ad.fullScreenContentCallback = FullScreenContentCallback(
-      onAdDismissedFullScreenContent: finish,
-      onAdFailedToShowFullScreenContent: (ad, _) => finish(ad),
+    // The plugin's dismiss event does not always reach Dart (seen on an
+    // API 35 emulator), so coming back to the foreground after the ad's
+    // full-screen activity also counts as closed.
+    var hidden = false;
+    lifecycle = AppLifecycleListener(
+      onHide: () => hidden = true,
+      onResume: () {
+        if (hidden) finish();
+      },
     );
-    await ad.show();
-    await closed.future;
+    ad.fullScreenContentCallback = FullScreenContentCallback(
+      onAdDismissedFullScreenContent: (_) => finish(),
+      onAdFailedToShowFullScreenContent: (_, error) {
+        debugPrint('Interstitial failed to show: ${error.message}');
+        finish();
+      },
+    );
+    try {
+      await ad.show();
+    } catch (e) {
+      debugPrint('Interstitial failed to show: $e');
+      finish();
+    }
+    await closed.future.timeout(const Duration(minutes: 2), onTimeout: finish);
   }
 
   Future<void> _gatherConsent() {

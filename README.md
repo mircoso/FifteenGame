@@ -75,7 +75,8 @@ The page has room for one banner below the game. While `enabled` in `web_ads.jso
 
 1. Wait until AdSense approves `mircoso.com` (its `ads.txt` also covers the
    subdomains).
-2. Publish the GDPR message for the site under Privacy & messaging.
+2. Publish the GDPR message under Privacy & messaging. One message, in the name of
+   mircoso.com, covers every app on its subdomains.
 3. Leave Auto ads off: they would also appear over the game.
 4. Put the number of this game's own display unit in `slot`. Never use the unit of
    another app: the earnings of each one must stay separate.

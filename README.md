@@ -47,7 +47,8 @@ dart run tool/build_web.dart
 ```
 
 This writes the site to `build/web`, with a service worker that makes the game
-work offline after the first visit. Every file is served from the site itself: no
+work offline after the first visit. A new version is loaded by itself when the app is
+opened or comes back on screen, but never during a game. Every file is served from the site itself: no
 CDN, no Google Fonts, no analytics. Ads are off for now (see below). Arrow keys move the tiles.
 
 The site is hosted on Cloudflare (`wrangler.jsonc`, static files only) at

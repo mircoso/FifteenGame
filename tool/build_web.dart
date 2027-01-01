@@ -1,6 +1,9 @@
 // Builds the web app into build/web, including the offline service worker.
 //
 //   dart run tool/build_web.dart
+//
+// With --no-compile it only repeats the steps after `flutter build`, for
+// example after a change to web_ads.json.
 import 'dart:convert';
 import 'dart:io';
 
@@ -17,7 +20,61 @@ bool _skip(String path) =>
       'flutter_service_worker.js',
     }.contains(path);
 
-Future<void> main() async {
+/// Google publishes no stable list of the servers AdSense uses, so any HTTPS
+/// one must be allowed. Only the game page needs this; the other pages keep the
+/// strict policy of web/_headers.
+const _adHeaders = '''
+
+/
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' https: data: blob:; font-src 'self' data: https:; connect-src 'self' https:; frame-src https:; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
+  ! Referrer-Policy
+  Referrer-Policy: strict-origin-when-cross-origin
+  ! Cross-Origin-Opener-Policy
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+''';
+
+/// Writes the pages and headers with or without the ad banner. Without an ad
+/// unit in web_ads.json the site holds no trace of ads.
+bool _applyAds() {
+  final config = jsonDecode(
+    File('web_ads.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
+  final on = (config['slot'] as String).isNotEmpty;
+  final dropped = on ? 'no-ads' : 'ads';
+  String open(String tag) => '(?:<!-- $tag -->|/\\* $tag \\*/)';
+  final section = RegExp(
+    '^ *${open(dropped)}\n.*?^ *${open('/$dropped')}\n',
+    multiLine: true,
+    dotAll: true,
+  );
+  final marker = RegExp('^ *${open('/?(?:no-)?ads')}\n', multiLine: true);
+
+  String source(String path) =>
+      File('web/$path').readAsStringSync().replaceAll('\r\n', '\n');
+  for (final page in ['index.html', 'privacy/index.html']) {
+    final html = source(page)
+        .replaceAll(section, '')
+        .replaceAll(marker, '')
+        .replaceAllMapped(
+          RegExp(r'\{\{(\w+)\}\}'),
+          (m) => config[m[1]] as String,
+        )
+        .replaceFirst(r'$FLUTTER_BASE_HREF', '/');
+    File('build/web/$page').writeAsStringSync(html);
+  }
+  File('build/web/_headers')
+      .writeAsStringSync(source('_headers') + (on ? _adHeaders : ''));
+  final script = File('build/web/ads.js');
+  if (on) {
+    script.writeAsStringSync(source('ads.js'));
+  } else if (script.existsSync()) {
+    script.deleteSync();
+  }
+  return on;
+}
+
+Future<void> _compile() async {
   final build = await Process.start(
     'flutter',
     [
@@ -32,6 +89,11 @@ Future<void> main() async {
     mode: ProcessStartMode.inheritStdio,
   );
   if (await build.exitCode != 0) exit(1);
+}
+
+Future<void> main(List<String> args) async {
+  if (!args.contains('--no-compile')) await _compile();
+  final ads = _applyAds();
 
   final root = Directory('build/web');
   final files = <String, File>{
@@ -69,5 +131,8 @@ Future<void> main() async {
           const JsonEncoder.withIndent('  ').convert(cached),
         ),
   );
-  stdout.writeln('Service worker $version: ${cached.length} files offline.');
+  stdout.writeln(
+    'Service worker $version: ${cached.length} files offline, '
+    'ads ${ads ? 'on' : 'off'}.',
+  );
 }

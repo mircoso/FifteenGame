@@ -2,7 +2,13 @@
 {{flutter_build_config}}
 
 // Fallback fonts would come from Google; keep every request on this site.
-_flutter.loader.load({ config: { fontFallbackBaseUrl: 'fonts/' } });
+_flutter.loader.load({
+  config: {
+    fontFallbackBaseUrl: 'fonts/',
+    // Not the whole page: the ad banner, when there is one, sits below.
+    hostElement: document.getElementById('game'),
+  },
+});
 
 window.addEventListener('flutter-first-frame', async () => {
   document.getElementById('loading')?.remove();

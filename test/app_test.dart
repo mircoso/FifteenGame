@@ -100,7 +100,7 @@ void main() {
     await tester.tap(find.text('Start'));
     await tester.pump();
     var moves = 0;
-    while (find.textContaining('Solved in').evaluate().isEmpty) {
+    while (find.text('Solved!').evaluate().isEmpty) {
       await tester.tap(find.text('Hint'));
       await tester.pump();
       expect(suggested, findsOneWidget);
@@ -111,8 +111,20 @@ void main() {
       await tester.pump(const Duration(milliseconds: 200));
       await tester.pump(const Duration(milliseconds: 200));
     }
-    expect(find.textContaining('Hints used: $moves.'), findsOneWidget);
+    // Time, moves and hints; no place in the scores to announce.
+    expect(find.text('Hints'), findsOneWidget);
+    expect(find.text('$moves'), findsNWidgets(2));
+    expect(find.textContaining('New'), findsOneWidget); // the button
     expect(services.highScores.getAll(), isEmpty);
+
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('New game'));
+    await tester.pumpAndSettle(const Duration(milliseconds: 50));
+    expect(find.text('Solved!'), findsNothing);
+    expect(find.text('Moves: 0'), findsOneWidget);
+    expect(find.text('Restart'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
   });
 
   testWidgets('about offers the source code and the licenses', (tester) async {

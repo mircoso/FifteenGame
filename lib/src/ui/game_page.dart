@@ -8,8 +8,7 @@ import '../app.dart';
 import '../core/game_session.dart';
 import 'format.dart';
 import 'page_width.dart';
-
-enum _WinChoice { newGame, highScores, menu }
+import 'win_dialog.dart';
 
 class GamePage extends StatefulWidget {
   const GamePage({super.key, required this.services});
@@ -87,42 +86,24 @@ class _GamePageState extends State<GamePage> {
   Future<void> _onWon() async {
     final score = _session.toHighScore();
     final hints = _session.hints;
-    final rank = hints == 0
-        ? await widget.services.highScores.add(score)
-        : null;
+    final highScores = widget.services.highScores;
+    final rank = hints == 0 ? await highScores.add(score) : null;
     if (!mounted) return;
 
-    final message = StringBuffer(
-      'Solved in ${formatDuration(score.time)} with ${score.moves} moves.',
-    );
-    if (hints > 0) message.write('\nHints used: $hints.');
-    if (rank != null) message.write('\nNew high score: #$rank!');
-
-    final choice = await showDialog<_WinChoice>(
-      context: context,
-      builder: (context) => SimpleDialog(
-        title: Text(message.toString(), style: const TextStyle(fontSize: 18)),
-        children: [
-          for (final (value, label) in const [
-            (_WinChoice.newGame, 'New game'),
-            (_WinChoice.highScores, 'Hit score'),
-            (_WinChoice.menu, 'Menu'),
-          ])
-            SimpleDialogOption(
-              onPressed: () => Navigator.pop(context, value),
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-              child: Text(label, style: const TextStyle(fontSize: 16)),
-            ),
-        ],
-      ),
+    final choice = await showWinDialog(
+      context,
+      score: score,
+      hints: hints,
+      rank: rank,
+      best: highScores.get(score.difficulty).firstOrNull,
     );
     if (!mounted) return;
     switch (choice) {
-      case _WinChoice.newGame:
+      case WinChoice.newGame:
         _start();
-      case _WinChoice.highScores:
+      case WinChoice.highScores:
         Navigator.pushReplacementNamed(context, Routes.highScores);
-      case _WinChoice.menu:
+      case WinChoice.menu:
         Navigator.pop(context);
       case null:
         break;

@@ -28,6 +28,7 @@ class _GamePageState extends State<GamePage> {
 
   static const _slideDuration = Duration(milliseconds: 90);
   static const _gap = 2.0;
+  static const _hintColor = Color(0xFFFFD600);
 
   bool _starting = false;
 
@@ -48,6 +49,17 @@ class _GamePageState extends State<GamePage> {
     _ticker = Timer.periodic(const Duration(milliseconds: 250), (_) {
       if (mounted) setState(() {});
     });
+  }
+
+  void _askHint() {
+    final first = _session.hints == 0;
+    setState(_session.askHint);
+    if (!first) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Games played with hints do not enter the high scores.'),
+      ),
+    );
   }
 
   void _tap(int tile) {
@@ -74,12 +86,16 @@ class _GamePageState extends State<GamePage> {
 
   Future<void> _onWon() async {
     final score = _session.toHighScore();
-    final rank = await widget.services.highScores.add(score);
+    final hints = _session.hints;
+    final rank = hints == 0
+        ? await widget.services.highScores.add(score)
+        : null;
     if (!mounted) return;
 
     final message = StringBuffer(
       'Solved in ${formatDuration(score.time)} with ${score.moves} moves.',
     );
+    if (hints > 0) message.write('\nHints used: $hints.');
     if (rank != null) message.write('\nNew high score: #$rank!');
 
     final choice = await showDialog<_WinChoice>(
@@ -160,11 +176,29 @@ class _GamePageState extends State<GamePage> {
             ),
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 12),
-              child: FilledButton.icon(
-                onPressed: _start,
-                icon: Icon(playing ? Icons.replay : Icons.play_arrow_rounded),
-                style: FilledButton.styleFrom(minimumSize: const Size(140, 48)),
-                label: Text(playing ? 'Restart' : 'Start'),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  FilledButton.icon(
+                    onPressed: _start,
+                    icon: Icon(
+                      playing ? Icons.replay : Icons.play_arrow_rounded,
+                    ),
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size(140, 48),
+                    ),
+                    label: Text(playing ? 'Restart' : 'Start'),
+                  ),
+                  const SizedBox(width: 12),
+                  OutlinedButton.icon(
+                    onPressed: playing ? _askHint : null,
+                    icon: const Icon(Icons.lightbulb_outline),
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size(110, 48),
+                    ),
+                    label: const Text('Hint'),
+                  ),
+                ],
               ),
             ),
             Expanded(
@@ -207,6 +241,7 @@ class _GamePageState extends State<GamePage> {
 
   Widget _positionedTile(int tile, double cell) {
     final (row, col) = _session.board.find(tile);
+    final suggested = _session.hint == (row, col);
     return AnimatedPositioned(
       key: ValueKey(tile),
       duration: _slideDuration,
@@ -216,13 +251,18 @@ class _GamePageState extends State<GamePage> {
       height: cell,
       child: GestureDetector(
         onTap: () => _tap(tile),
-        child: Padding(
-          padding: const EdgeInsets.all(_gap / 2),
+        child: Container(
+          margin: const EdgeInsets.all(_gap / 2),
+          foregroundDecoration: suggested
+              ? BoxDecoration(
+                  border: Border.all(color: _hintColor, width: cell * 0.09),
+                )
+              : null,
           child: Image.asset(
             'assets/tiles/$tile.png',
             fit: BoxFit.fill,
             gaplessPlayback: true,
-            semanticLabel: '$tile',
+            semanticLabel: suggested ? '$tile, suggested move' : '$tile',
           ),
         ),
       ),

@@ -3,6 +3,7 @@ import 'dart:math';
 import 'board.dart';
 import 'difficulty.dart';
 import 'high_scores.dart';
+import 'hint.dart';
 
 enum GameState { ready, playing, won }
 
@@ -20,11 +21,19 @@ class GameSession {
 
   GameState _state = GameState.ready;
   int _moves = 0;
+  int _hints = 0;
+  (int row, int col)? _hint;
   DateTime? _startedAt;
   DateTime? _endedAt;
 
   GameState get state => _state;
   int get moves => _moves;
+
+  /// How many hints were asked for in this game.
+  int get hints => _hints;
+
+  /// The cell suggested for the next move; gone after any move.
+  (int row, int col)? get hint => _hint;
 
   /// Time since [start]; frozen once the game is won.
   Duration get elapsed {
@@ -38,9 +47,18 @@ class GameSession {
     board.reset();
     board.shuffle(_random);
     _moves = 0;
+    _hints = 0;
+    _hint = null;
     _startedAt = _clock();
     _endedAt = null;
     _state = GameState.playing;
+  }
+
+  /// Suggests the next move in [hint]. Asking again before moving is free.
+  void askHint() {
+    if (_state != GameState.playing || _hint != null) return;
+    _hint = findHint(board);
+    _hints++;
   }
 
   /// Plays the cell at [row], [col]. Ignored unless a game is in progress.
@@ -50,6 +68,7 @@ class GameSession {
     final slid = board.move(row, col);
     if (slid.isEmpty) return slid;
     _moves += slid.length;
+    _hint = null;
     if (board.isSolved) {
       _endedAt = _clock();
       _state = GameState.won;

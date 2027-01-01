@@ -6,7 +6,7 @@ Sliding-puzzle game (3×3, 4×4, 5×5) for Android, iOS and the web, built with 
 
 | Folder | What it holds |
 |---|---|
-| `lib/src/core` | Game logic with no UI dependency: board, moves, shuffle, game session, high scores, settings |
+| `lib/src/core` | Game logic with no UI dependency: board, moves, shuffle, hints, game session, high scores, settings |
 | `lib/src/ui` | Screens: menu, game, settings, high scores, about |
 | `lib/src/ads` | AdMob (`google_mobile_ads`): GDPR consent, banner, interstitial |
 | `test/core` | Unit tests for the game logic |

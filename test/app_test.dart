@@ -83,6 +83,38 @@ void main() {
     await tester.pumpAndSettle();
   });
 
+  testWidgets('hints lead to the solution and keep it out of the scores', (
+    tester,
+  ) async {
+    await services.settings.setDifficulty(Difficulty.easy);
+    await tester.pumpWidget(FifteenApp(services: services));
+    await tester.tap(find.text('Game'));
+    await tester.pumpAndSettle();
+
+    // Nothing to suggest before the game starts.
+    final suggested = find.bySemanticsLabel(RegExp('suggested move'));
+    await tester.tap(find.text('Hint'));
+    await tester.pump();
+    expect(suggested, findsNothing);
+
+    await tester.tap(find.text('Start'));
+    await tester.pump();
+    var moves = 0;
+    while (find.textContaining('Solved in').evaluate().isEmpty) {
+      await tester.tap(find.text('Hint'));
+      await tester.pump();
+      expect(suggested, findsOneWidget);
+      expect(find.text('Moves: $moves'), findsOneWidget);
+      await tester.tap(suggested);
+      moves++;
+      expect(moves, lessThanOrEqualTo(31)); // the hardest 3×3 board
+      await tester.pump(const Duration(milliseconds: 200));
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    expect(find.textContaining('Hints used: $moves.'), findsOneWidget);
+    expect(services.highScores.getAll(), isEmpty);
+  });
+
   testWidgets('about offers the source code and the licenses', (tester) async {
     await tester.pumpWidget(FifteenApp(services: services));
     await tester.tap(find.text('About'));

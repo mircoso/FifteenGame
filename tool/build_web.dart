@@ -34,13 +34,17 @@ const _adHeaders = '''
   Cross-Origin-Opener-Policy: same-origin-allow-popups
 ''';
 
-/// Writes the pages and headers with or without the ad banner. Without an ad
-/// unit in web_ads.json the site holds no trace of ads.
+/// Writes the pages and headers with or without the ad banner. While
+/// "enabled" is false in web_ads.json the site holds no trace of ads.
 bool _applyAds() {
   final config = jsonDecode(
     File('web_ads.json').readAsStringSync(),
   ) as Map<String, dynamic>;
-  final on = (config['slot'] as String).isNotEmpty;
+  final on = config['enabled'] as bool;
+  if (on && !RegExp(r'^\d{6,}$').hasMatch(config['slot'] as String)) {
+    stderr.writeln('web_ads.json: ads are enabled but "slot" is not a number.');
+    exit(1);
+  }
   final dropped = on ? 'no-ads' : 'ads';
   String open(String tag) => '(?:<!-- $tag -->|/\\* $tag \\*/)';
   final section = RegExp(

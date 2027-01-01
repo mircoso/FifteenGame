@@ -17,7 +17,7 @@ class DonateButton extends StatelessWidget {
           padding: const EdgeInsets.only(top: 16),
           child: OutlinedButton.icon(
             onPressed: () => launchUrl(url),
-            icon: const Icon(Icons.favorite, color: Color(0xFFD6336C)),
+            icon: const Icon(Icons.favorite_border, color: Color(0xFFD6336C)),
             label: const Text('Donate'),
           ),
         )

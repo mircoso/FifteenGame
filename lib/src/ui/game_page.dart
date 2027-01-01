@@ -160,10 +160,11 @@ class _GamePageState extends State<GamePage> {
             ),
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 12),
-              child: FilledButton(
+              child: FilledButton.icon(
                 onPressed: _start,
-                style: FilledButton.styleFrom(minimumSize: const Size(140, 52)),
-                child: Text(playing ? 'Restart' : 'Start'),
+                icon: Icon(playing ? Icons.replay : Icons.play_arrow_rounded),
+                style: FilledButton.styleFrom(minimumSize: const Size(140, 48)),
+                label: Text(playing ? 'Restart' : 'Start'),
               ),
             ),
             Expanded(

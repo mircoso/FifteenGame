@@ -1,5 +1,5 @@
 // The AdSense banner below the game. tool/build_web.dart publishes this file
-// only when web_ads.json has an ad unit.
+// only when ads are enabled in web_ads.json.
 const box = document.getElementById('ad');
 // Forks, previews and local tests must not send traffic to this account.
 if (location.hostname === box.dataset.host) {

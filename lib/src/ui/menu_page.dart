@@ -12,13 +12,29 @@ class MenuPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget button(String text, String route) => Padding(
-      padding: const EdgeInsets.only(top: 16),
-      child: FilledButton(
-        onPressed: () => Navigator.pushNamed(context, route),
-        child: Text(text),
-      ),
-    );
+    Widget button(
+      String text,
+      IconData icon,
+      String route, {
+      bool main = false,
+    }) {
+      void open() => Navigator.pushNamed(context, route);
+      return Container(
+        width: double.infinity,
+        padding: const EdgeInsets.only(top: 12),
+        child: main
+            ? FilledButton.icon(
+                onPressed: open,
+                icon: Icon(icon),
+                label: Text(text),
+              )
+            : OutlinedButton.icon(
+                onPressed: open,
+                icon: Icon(icon),
+                label: Text(text),
+              ),
+      );
+    }
 
     // No app bar here: set the status bar icons for the page background.
     final dark = Theme.of(context).brightness == Brightness.dark;
@@ -48,11 +64,20 @@ class MenuPage extends StatelessWidget {
                             width: 120,
                             height: 120,
                           ),
-                          const SizedBox(height: 4),
-                          button('Game', Routes.game),
-                          button('Settings', Routes.settings),
-                          button('Hit score', Routes.highScores),
-                          button('About', Routes.about),
+                          const SizedBox(height: 8),
+                          button(
+                            'Game',
+                            Icons.play_arrow_rounded,
+                            Routes.game,
+                            main: true,
+                          ),
+                          button('Settings', Icons.tune, Routes.settings),
+                          button(
+                            'Hit score',
+                            Icons.emoji_events_outlined,
+                            Routes.highScores,
+                          ),
+                          button('About', Icons.info_outline, Routes.about),
                           const DonateButton(),
                         ],
                       ),

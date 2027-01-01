@@ -55,6 +55,7 @@ class FifteenApp extends StatelessWidget {
       appBarTheme: const AppBarTheme(
         backgroundColor: _primary,
         foregroundColor: Colors.white,
+        toolbarHeight: 76, // room around the title, mostly for phones
       ),
       // Flat buttons: one filled main action per page, the others outlined.
       filledButtonTheme: FilledButtonThemeData(

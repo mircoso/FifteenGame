@@ -15,6 +15,7 @@ bool _skip(String path) =>
     path.endsWith('.map') ||
     const {
       '_headers',
+      'BingSiteAuth.xml',
       'robots.txt',
       'sitemap.xml',
       'sw.js',

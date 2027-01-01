@@ -32,6 +32,14 @@ abstract final class Routes {
 
 const _primary = Color(0xFF6495ED);
 
+/// Darker than [_primary], so white text on it is easy to read.
+const _action = Color(0xFF2F62C9);
+
+const _buttonText = TextStyle(fontSize: 17, fontWeight: FontWeight.w500);
+final _buttonShape = RoundedRectangleBorder(
+  borderRadius: BorderRadius.circular(10),
+);
+
 class FifteenApp extends StatelessWidget {
   const FifteenApp({super.key, required this.services});
 
@@ -48,15 +56,26 @@ class FifteenApp extends StatelessWidget {
         backgroundColor: _primary,
         foregroundColor: Colors.white,
       ),
+      // Flat buttons: one filled main action per page, the others outlined.
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: _primary,
+          backgroundColor: _action,
           foregroundColor: Colors.white,
-          minimumSize: const Size.fromHeight(52),
-          textStyle: const TextStyle(fontSize: 20),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-          ),
+          minimumSize: const Size(64, 52),
+          iconSize: 22,
+          textStyle: _buttonText,
+          shape: _buttonShape,
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          backgroundColor: scheme.surfaceContainerLowest,
+          foregroundColor: scheme.onSurface,
+          minimumSize: const Size(64, 52),
+          iconSize: 22,
+          textStyle: _buttonText,
+          side: BorderSide(color: scheme.outlineVariant),
+          shape: _buttonShape,
         ),
       ),
     );

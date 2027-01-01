@@ -10,6 +10,16 @@ _flutter.loader.load({
   },
 });
 
+// Counts visits without cookies (https://www.goatcounter.com). Forks, previews
+// and local tests must not count as visits to this site.
+if (location.hostname === 'fifteen.mircoso.com') {
+  const counter = document.createElement('script');
+  counter.dataset.goatcounter = 'https://fifteen.goatcounter.com/count';
+  counter.async = true;
+  counter.src = 'https://gc.zgo.at/count.js';
+  document.head.append(counter);
+}
+
 // Never reload under a game being played. The app changes the address without
 // firing events, hence the polling; it only runs while an update is waiting.
 const notPlaying = () => new Promise((resolve) => {

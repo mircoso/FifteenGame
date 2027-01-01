@@ -15,6 +15,8 @@ bool _skip(String path) =>
     path.endsWith('.map') ||
     const {
       '_headers',
+      'robots.txt',
+      'sitemap.xml',
       'sw.js',
       'flutter.js',
       'flutter_service_worker.js',

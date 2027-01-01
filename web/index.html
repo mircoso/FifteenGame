@@ -4,7 +4,7 @@
   <base href="$FLUTTER_BASE_HREF">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Fifteen Game: the classic sliding puzzle, 3×3, 4×4 and 5×5. Free, open source, no ads, works offline.">
+  <meta name="description" content="Fifteen Game: the classic sliding puzzle, 3×3, 4×4 and 5×5. Free, open source, works offline.">
   <meta name="theme-color" content="#6495ED">
 
   <meta name="mobile-web-app-capable" content="yes">
@@ -16,15 +16,31 @@
 
   <title>Fifteen Game</title>
   <style>
-    body { margin: 0; background: #fff; }
-    #loading { position: fixed; inset: 0; display: grid; place-items: center; }
+    body { margin: 0; height: 100dvh; display: flex; flex-direction: column; background: #fff; }
+    #game { flex: 1; min-height: 0; position: relative; }
+    #loading { position: absolute; inset: 0; display: grid; place-items: center; }
     #loading img { width: 128px; height: 128px; }
     @media (prefers-color-scheme: dark) { body { background: #111318; } }
+    /* ads */
+    /* Kept apart from the board, so nobody taps an ad by mistake. */
+    #ad { padding: 8px 0 max(4px, env(safe-area-inset-bottom)); border-top: 1px solid #8886; text-align: center; font: 11px system-ui, sans-serif; color: #888; }
+    #ad[hidden], #ad [hidden] { display: none; }
+    #ad ins { display: block; width: 320px; height: 50px; margin: 4px auto 0; }
+    #ad button { border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+    @media (min-width: 760px) and (min-height: 700px) { #ad ins { width: 728px; height: 90px; } }
+    /* /ads */
   </style>
 </head>
 <body>
-  <div id="loading"><img src="icons/Icon-192.png" alt="Loading Fifteen Game"></div>
+  <div id="game"><div id="loading"><img src="icons/Icon-192.png" alt="Loading Fifteen Game"></div></div>
   <noscript>Fifteen Game needs JavaScript.</noscript>
+  <!-- ads -->
+  <aside id="ad" data-host="{{host}}" hidden>
+    Advertisement <button type="button" hidden>Ad choices</button>
+    <ins class="adsbygoogle" data-ad-client="{{client}}" data-ad-slot="{{slot}}"></ins>
+  </aside>
+  <script src="ads.js" defer></script>
+  <!-- /ads -->
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

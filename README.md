@@ -48,7 +48,7 @@ dart run tool/build_web.dart
 
 This writes the site to `build/web`, with a service worker that makes the game
 work offline after the first visit. Every file is served from the site itself: no
-CDN, no Google Fonts, no ads, no analytics. Arrow keys move the tiles.
+CDN, no Google Fonts, no analytics. Ads are off for now (see below). Arrow keys move the tiles.
 
 The site is hosted on Cloudflare (`wrangler.jsonc`, static files only) at
 `fifteen.mircoso.com`. Response headers are in `web/_headers`.
@@ -68,7 +68,24 @@ repository has:
 
 ## Ads
 
-Android and iOS only. Debug and profile builds use Google's public test ad units; release builds use the
+### Web (AdSense)
+
+The page has room for one banner below the game. While `slot` in `web_ads.json` is
+empty, the site holds no trace of ads. To switch it on, in this order:
+
+1. Wait until AdSense approves `mircoso.com` (its `ads.txt` also covers the
+   subdomains).
+2. Publish the GDPR message for the site under Privacy & messaging.
+3. Leave Auto ads off: they would also appear over the game.
+4. Create a display unit and put its number in `slot`.
+5. Run `dart run tool/build_web.dart` and publish. The privacy page and the
+   security headers of the game page change by themselves.
+
+A copy of the site must use its own ids, or leave `slot` empty.
+
+### Android and iOS (AdMob)
+
+Debug and profile builds use Google's public test ad units; release builds use the
 real ones (`lib/src/ads/ad_config.dart`). The AdMob application ids are in
 `android/app/src/main/AndroidManifest.xml` and `ios/Runner/Info.plist`.
 

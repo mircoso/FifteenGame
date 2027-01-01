@@ -48,8 +48,10 @@ dart run tool/build_web.dart
 
 This writes the site to `build/web`, with a service worker that makes the game
 work offline after the first visit. A new version is loaded by itself when the app is
-opened or comes back on screen, but never during a game. Every file is served from the site itself: no
-CDN, no Google Fonts, no analytics. Ads are off for now (see below). Arrow keys move the tiles.
+opened or comes back on screen, but never during a game. The game's files are all served
+from the site itself: no CDN, no Google Fonts. The only outside request is the visit count
+(GoatCounter, no cookies), made only on `fifteen.mircoso.com`: see
+`web/flutter_bootstrap.js` and `web/_headers`. Ads are off for now (see below). Arrow keys move the tiles.
 
 The site is hosted on Cloudflare (`wrangler.jsonc`, static files only) at
 `fifteen.mircoso.com`. Response headers are in `web/_headers`.

@@ -16,14 +16,19 @@
 
   <title>Fifteen Game</title>
   <style>
-    body { margin: 0; height: 100dvh; display: flex; flex-direction: column; background: #fff; }
+    body { margin: 0; height: 100dvh; display: flex; flex-direction: column; background: #f9f9ff; }
+    /* Flutter ignores the safe area of phones: keep the game out of the notch
+       and of the home indicator. The top strip continues the title bar. */
+    body { box-sizing: border-box; padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left); }
+    body::before { content: ''; flex: none; height: env(safe-area-inset-top); margin: 0 calc(-1 * env(safe-area-inset-right)) 0 calc(-1 * env(safe-area-inset-left)); background: #6495ed; }
+    body::after { content: ''; flex: none; height: env(safe-area-inset-bottom); }
     #game { flex: 1; min-height: 0; position: relative; }
     #loading { position: absolute; inset: 0; display: grid; place-items: center; }
     #loading img { width: 128px; height: 128px; }
     @media (prefers-color-scheme: dark) { body { background: #111318; } }
     /* ads */
     /* Kept apart from the board, so nobody taps an ad by mistake. */
-    #ad { padding: 8px 0 max(4px, env(safe-area-inset-bottom)); border-top: 1px solid #8886; text-align: center; font: 11px system-ui, sans-serif; color: #888; }
+    #ad { padding: 8px 0 4px; border-top: 1px solid #8886; text-align: center; font: 11px system-ui, sans-serif; color: #888; }
     #ad[hidden], #ad [hidden] { display: none; }
     #ad ins { display: block; width: 320px; height: 50px; margin: 4px auto 0; }
     #ad button { border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }

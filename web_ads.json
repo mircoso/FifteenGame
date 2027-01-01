@@ -1,4 +1,5 @@
 {
+  "enabled": false,
   "host": "fifteen.mircoso.com",
   "client": "ca-pub-5549664777890806",
   "slot": ""

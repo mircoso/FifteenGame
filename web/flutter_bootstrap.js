@@ -10,13 +10,54 @@ _flutter.loader.load({
   },
 });
 
+// Never reload under a game being played. The app changes the address without
+// firing events, hence the polling; it only runs while an update is waiting.
+const notPlaying = () => new Promise((resolve) => {
+  const check = () =>
+    location.hash.startsWith('#/game') ? setTimeout(check, 1000) : resolve();
+  check();
+});
+
+// Loads a new version by itself: now if possible, else when the game is left.
+async function keepUpToDate() {
+  const worker = navigator.serviceWorker;
+  let controlled = !!worker.controller;
+  worker.addEventListener('controllerchange', async () => {
+    // The very first worker belongs to the version already on screen.
+    if (!controlled) {
+      controlled = true;
+      return;
+    }
+    await notPlaying();
+    location.reload();
+  });
+
+  const registration = await worker.register('sw.js');
+  const takeOver = async () => {
+    if (!registration.waiting || !worker.controller) return;
+    await notPlaying();
+    registration.waiting?.postMessage('update');
+  };
+  const watch = (installing) => installing?.addEventListener('statechange', () => {
+    if (installing.state === 'installed') takeOver();
+  });
+  registration.addEventListener('updatefound', () => watch(registration.installing));
+  watch(registration.installing);
+  takeOver();
+
+  // An app on the home screen can stay open for days: look again on return.
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') registration.update().catch(() => {});
+  });
+}
+
 window.addEventListener('flutter-first-frame', async () => {
   document.getElementById('loading')?.remove();
 
   // sw.js only exists in builds made by tool/build_web.dart.
   if (!('serviceWorker' in navigator)) return;
   try {
-    await navigator.serviceWorker.register('sw.js');
+    await keepUpToDate();
     const { active } = await navigator.serviceWorker.ready;
     // Which CanvasKit build is used depends on the browser, so tell the worker
     // what this page really loaded.

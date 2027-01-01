@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../core/difficulty.dart';
 import '../core/game_settings.dart';
+import 'page_width.dart';
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key, required this.settings});
@@ -25,28 +26,30 @@ class _SettingsPageState extends State<SettingsPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Settings')),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Card.outlined(
-            child: RadioGroup<Difficulty>(
-              groupValue: _difficulty,
-              onChanged: _select,
-              child: Column(
-                children: [
-                  for (final d in Difficulty.values)
-                    RadioListTile<Difficulty>(
-                      value: d,
-                      title: Text(
-                        d.displayName,
-                        style: const TextStyle(fontSize: 18),
+      body: PageWidth(
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            Card.outlined(
+              child: RadioGroup<Difficulty>(
+                groupValue: _difficulty,
+                onChanged: _select,
+                child: Column(
+                  children: [
+                    for (final d in Difficulty.values)
+                      RadioListTile<Difficulty>(
+                        value: d,
+                        title: Text(
+                          d.displayName,
+                          style: const TextStyle(fontSize: 18),
+                        ),
                       ),
-                    ),
-                ],
+                  ],
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

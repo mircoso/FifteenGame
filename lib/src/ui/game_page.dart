@@ -11,18 +11,22 @@ import 'page_width.dart';
 import 'win_dialog.dart';
 
 class GamePage extends StatefulWidget {
-  const GamePage({super.key, required this.services});
+  const GamePage({super.key, required this.services, this.session});
 
   final AppServices services;
+
+  /// The game to play; a new one on the chosen difficulty when null.
+  @visibleForTesting
+  final GameSession? session;
 
   @override
   State<GamePage> createState() => _GamePageState();
 }
 
 class _GamePageState extends State<GamePage> {
-  late final GameSession _session = GameSession(
-    widget.services.settings.difficulty,
-  );
+  late final GameSession _session =
+      widget.session ?? GameSession(widget.services.settings.difficulty);
+  late final AppLifecycleListener _lifecycle;
   Timer? _ticker;
 
   static const _slideDuration = Duration(milliseconds: 90);
@@ -31,8 +35,21 @@ class _GamePageState extends State<GamePage> {
 
   bool _starting = false;
 
+  /// From the winning move until the win dialog opens.
+  bool _winning = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // The game cannot be played, nor seen, in the background.
+    _lifecycle = AppLifecycleListener(
+      onHide: _session.pause,
+      onShow: _session.resume,
+    );
+  }
+
   Future<void> _start() async {
-    if (_starting) return;
+    if (_starting || _winning) return;
     _starting = true;
     _ticker?.cancel();
     try {
@@ -73,12 +90,12 @@ class _GamePageState extends State<GamePage> {
   }
 
   Future<void> _play(int row, int col) async {
+    if (_starting) return; // this board is about to be replaced
     final moves = _session.tap(row, col);
     if (moves.isEmpty) return;
     setState(() {});
     if (_session.state == GameState.won) {
       _ticker?.cancel();
-      await Future<void>.delayed(_slideDuration * 2);
       await _onWon();
     }
   }
@@ -87,7 +104,15 @@ class _GamePageState extends State<GamePage> {
     final score = _session.toHighScore();
     final hints = _session.hints;
     final highScores = widget.services.highScores;
-    final rank = hints == 0 ? await highScores.add(score) : null;
+    final int? rank;
+    _winning = true;
+    try {
+      // Saved first: the player may leave before the last tile has settled.
+      rank = hints == 0 ? await highScores.add(score) : null;
+      await Future<void>.delayed(_slideDuration * 2);
+    } finally {
+      _winning = false;
+    }
     if (!mounted) return;
 
     final choice = await showWinDialog(
@@ -112,6 +137,7 @@ class _GamePageState extends State<GamePage> {
 
   @override
   void dispose() {
+    _lifecycle.dispose();
     _ticker?.cancel();
     super.dispose();
   }

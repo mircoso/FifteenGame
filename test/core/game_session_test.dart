@@ -8,8 +8,20 @@ import 'package:flutter_test/flutter_test.dart';
 
 class ManualClock {
   DateTime now = DateTime(2026, 1, 1, 12);
-  DateTime call() => now;
-  void advance(Duration d) => now = now.add(d);
+  Duration uptime = const Duration(hours: 3);
+
+  void advance(Duration d) {
+    now = now.add(d);
+    uptime += d;
+  }
+
+  GameSession session(Difficulty difficulty, {required int seed}) =>
+      GameSession(
+        difficulty,
+        clock: () => now,
+        uptime: () => uptime,
+        random: Random(seed),
+      );
 }
 
 /// Shortest list of cells to tap to solve a 3×3 board (breadth-first search).
@@ -68,12 +80,7 @@ void main() {
 
     test('start shuffles, resets moves and starts the clock', () {
       final clock = ManualClock();
-      final s = GameSession(
-        Difficulty.medium,
-        clock: clock.call,
-        random: Random(1),
-      );
-      s.start();
+      final s = clock.session(Difficulty.medium, seed: 1)..start();
       expect(s.state, GameState.playing);
       expect(s.board.isSolved, isFalse);
       expect(s.moves, 0);
@@ -98,11 +105,7 @@ void main() {
 
     test('solving wins the game, freezes the time and gives a high score', () {
       final clock = ManualClock();
-      final s = GameSession(
-        Difficulty.easy,
-        clock: clock.call,
-        random: Random(5),
-      )..start();
+      final s = clock.session(Difficulty.easy, seed: 5)..start();
       expect(() => s.toHighScore(), throwsStateError);
 
       final taps = solve3x3(s.board);
@@ -123,6 +126,50 @@ void main() {
       expect(score.difficulty, Difficulty.easy);
       expect(score.moves, taps.length);
       expect(score.time, Duration(seconds: taps.length));
+      expect(score.date, DateTime(2026, 1, 1, 12, 0, taps.length));
+    });
+
+    test('changing the clock of the device does not change the time', () {
+      final clock = ManualClock();
+      final s = clock.session(Difficulty.easy, seed: 5)..start();
+      clock.advance(const Duration(seconds: 10));
+      clock.now = clock.now.subtract(const Duration(hours: 1));
+      expect(s.elapsed, const Duration(seconds: 10));
+      for (final (r, c) in solve3x3(s.board)) {
+        s.tap(r, c);
+      }
+      expect(s.toHighScore().time, const Duration(seconds: 10));
+    });
+
+    test('a pause does not count', () {
+      final clock = ManualClock();
+      final s = clock.session(Difficulty.easy, seed: 5);
+      s.pause();
+      s.resume();
+      clock.advance(const Duration(seconds: 5));
+      expect(s.elapsed, Duration.zero, reason: 'not started yet');
+
+      s.start();
+      for (var i = 0; i < 2; i++) {
+        clock.advance(const Duration(seconds: 10));
+        s.pause();
+        s.pause();
+        clock.advance(const Duration(minutes: 5));
+        s.resume();
+        s.resume();
+      }
+      clock.advance(const Duration(seconds: 1));
+      expect(s.elapsed, const Duration(seconds: 21));
+
+      for (final (r, c) in solve3x3(s.board)) {
+        s.tap(r, c);
+      }
+      s.resume();
+      clock.advance(const Duration(minutes: 5));
+      expect(s.elapsed, const Duration(seconds: 21), reason: 'already won');
+
+      s.start();
+      expect(s.elapsed, Duration.zero);
     });
 
     test('starting again begins a fresh game', () {

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:fifteen_game/src/core/difficulty.dart';
 import 'package:fifteen_game/src/core/game_settings.dart';
 import 'package:fifteen_game/src/core/high_scores.dart';
@@ -76,6 +78,33 @@ void main() {
       await store.setString(HighScoreService.storageKey, '{not json');
       expect(service.getAll(), isEmpty);
       expect(await service.add(score(1)), 1);
+    });
+
+    test('a table that is not a list reads as empty', () async {
+      await store.setString(HighScoreService.storageKey, '{"moves": 1}');
+      expect(service.getAll(), isEmpty);
+    });
+
+    test('invalid scores do not take the others away', () async {
+      final good = score(10).toJson();
+      await store.setString(
+        HighScoreService.storageKey,
+        jsonEncode([
+          good,
+          {...good}..remove('moves'),
+          {...good, 'timeMs': -300000},
+          {...good, 'timeMs': 'fast'},
+          {...good, 'date': 'yesterday'},
+          null,
+          score(20).toJson(),
+        ]),
+      );
+      List<int> seconds() => [
+        for (final s in service.get(Difficulty.medium)) s.time.inSeconds,
+      ];
+      expect(seconds(), [10, 20]);
+      expect(await service.add(score(15)), 2);
+      expect(seconds(), [10, 15, 20]);
     });
 
     test('clear removes everything', () async {

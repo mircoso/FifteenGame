@@ -24,12 +24,26 @@ class HighScore {
     'date': date.toIso8601String(),
   };
 
-  static HighScore fromJson(Map<String, dynamic> json) => HighScore(
-    difficulty: Difficulty.fromIndex(json['difficulty'] as int),
-    moves: json['moves'] as int,
-    time: Duration(milliseconds: json['timeMs'] as int),
-    date: DateTime.parse(json['date'] as String),
-  );
+  /// The score stored as [json], or null when it is not valid. Version 2.0.0
+  /// could store a negative time, which would stay first forever.
+  static HighScore? tryParse(Object? json) => switch (json) {
+    {
+      'difficulty': final int difficulty,
+      'moves': final int moves,
+      'timeMs': final int timeMs && >= 0,
+      'date': final String text,
+    } =>
+      switch (DateTime.tryParse(text)) {
+        final date? => HighScore(
+          difficulty: Difficulty.fromIndex(difficulty),
+          moves: moves,
+          time: Duration(milliseconds: timeMs),
+          date: date,
+        ),
+        null => null,
+      },
+    _ => null,
+  };
 
   /// Faster first, then fewer moves, then older first.
   static int compare(HighScore a, HighScore b) {
@@ -76,17 +90,18 @@ class HighScoreService {
       getAll().where((s) => s.difficulty == difficulty).toList()
         ..sort(HighScore.compare);
 
-  /// Every stored score. A corrupt table reads as empty.
+  /// Every stored score. Invalid ones are left out; a table that cannot be read
+  /// at all counts as empty.
   List<HighScore> getAll() {
     final json = _store.getString(storageKey);
     if (json == null || json.isEmpty) return [];
+    final Object? table;
     try {
-      return (jsonDecode(json) as List)
-          .map((e) => HighScore.fromJson(e as Map<String, dynamic>))
-          .toList();
-    } catch (_) {
+      table = jsonDecode(json);
+    } on FormatException {
       return [];
     }
+    return table is List ? table.map(HighScore.tryParse).nonNulls.toList() : [];
   }
 
   Future<void> clear() => _store.remove(storageKey);

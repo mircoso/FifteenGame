@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../core/difficulty.dart';
 import '../core/high_scores.dart';
 import 'format.dart';
+import 'page_width.dart';
 
 class HighScoresPage extends StatefulWidget {
   const HighScoresPage({
@@ -75,34 +76,36 @@ class _HighScoresPageState extends State<HighScoresPage> {
           ),
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          DropdownButton<Difficulty>(
-            value: _difficulty,
-            isExpanded: true,
-            items: [
-              for (final d in Difficulty.values)
-                DropdownMenuItem(value: d, child: Text(d.displayName)),
-            ],
-            onChanged: (d) => setState(() => _difficulty = d ?? _difficulty),
-          ),
-          const SizedBox(height: 8),
-          row(const ['#', 'Time', 'Moves', 'Date'], header),
-          if (scores.isEmpty)
-            const Padding(
-              padding: EdgeInsets.only(top: 32),
-              child: Center(child: Text('No games solved yet.', style: cell)),
-            )
-          else
-            for (final (i, s) in scores.indexed)
-              row([
-                '${i + 1}',
-                formatDuration(s.time),
-                '${s.moves}',
-                localizations.formatShortDate(s.date),
-              ], cell),
-        ],
+      body: PageWidth(
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            DropdownButton<Difficulty>(
+              value: _difficulty,
+              isExpanded: true,
+              items: [
+                for (final d in Difficulty.values)
+                  DropdownMenuItem(value: d, child: Text(d.displayName)),
+              ],
+              onChanged: (d) => setState(() => _difficulty = d ?? _difficulty),
+            ),
+            const SizedBox(height: 8),
+            row(const ['#', 'Time', 'Moves', 'Date'], header),
+            if (scores.isEmpty)
+              const Padding(
+                padding: EdgeInsets.only(top: 32),
+                child: Center(child: Text('No games solved yet.', style: cell)),
+              )
+            else
+              for (final (i, s) in scores.indexed)
+                row([
+                  '${i + 1}',
+                  formatDuration(s.time),
+                  '${s.moves}',
+                  localizations.formatShortDate(s.date),
+                ], cell),
+          ],
+        ),
       ),
     );
   }

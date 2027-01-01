@@ -4,6 +4,7 @@ import 'package:fifteen_game/src/core/difficulty.dart';
 import 'package:fifteen_game/src/core/game_settings.dart';
 import 'package:fifteen_game/src/core/high_scores.dart';
 import 'package:fifteen_game/src/core/key_value_store.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -57,5 +58,37 @@ void main() {
     await tester.tap(find.text('Hit score'));
     await tester.pumpAndSettle();
     expect(find.text('No games solved yet.'), findsOneWidget);
+  });
+
+  testWidgets('arrow keys slide tiles while playing', (tester) async {
+    await tester.pumpWidget(FifteenApp(services: services));
+    await tester.tap(find.text('Game'));
+    await tester.pumpAndSettle();
+
+    // Ignored before the game starts.
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+    await tester.pump();
+    expect(find.text('Moves: 0'), findsOneWidget);
+
+    await tester.tap(find.text('Start'));
+    await tester.pump();
+    // One of two opposite directions is always possible, and if both are the
+    // second undoes the first: 1 or 2 moves.
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+    await tester.pump();
+    expect(find.textContaining(RegExp(r'^Moves: [12]$')), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('about offers the source code and the licenses', (tester) async {
+    await tester.pumpWidget(FifteenApp(services: services));
+    await tester.tap(find.text('About'));
+    await tester.pumpAndSettle();
+    expect(find.text('Source code'), findsOneWidget);
+    expect(find.text('Licenses'), findsOneWidget);
+    expect(find.textContaining('AGPL'), findsOneWidget);
   });
 }

@@ -1,11 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../ads/ad_banner.dart';
 import '../app.dart';
 import '../core/game_session.dart';
 import 'format.dart';
+import 'page_width.dart';
 
 enum _WinChoice { newGame, highScores, menu }
 
@@ -48,8 +50,18 @@ class _GamePageState extends State<GamePage> {
     });
   }
 
-  Future<void> _tap(int tile) async {
+  void _tap(int tile) {
     final (row, col) = _session.board.find(tile);
+    _play(row, col);
+  }
+
+  /// Arrow keys push the tile next to the empty cell in that direction.
+  void _push(int dRow, int dCol) {
+    final board = _session.board;
+    _play(board.emptyRow - dRow, board.emptyCol - dCol);
+  }
+
+  Future<void> _play(int row, int col) async {
     final moves = _session.tap(row, col);
     if (moves.isEmpty) return;
     setState(() {});
@@ -110,18 +122,37 @@ class _GamePageState extends State<GamePage> {
   @override
   Widget build(BuildContext context) {
     final playing = _session.state == GameState.playing;
-    const info = TextStyle(fontSize: 20);
 
     return Scaffold(
       appBar: AppBar(title: Text(_session.difficulty.displayName)),
-      body: SafeArea(
+      body: CallbackShortcuts(
+        bindings: {
+          const SingleActivator(LogicalKeyboardKey.arrowUp): () => _push(-1, 0),
+          const SingleActivator(LogicalKeyboardKey.arrowDown): () =>
+              _push(1, 0),
+          const SingleActivator(LogicalKeyboardKey.arrowLeft): () =>
+              _push(0, -1),
+          const SingleActivator(LogicalKeyboardKey.arrowRight): () =>
+              _push(0, 1),
+        },
+        child: Focus(autofocus: true, child: _buildBody(context, playing)),
+      ),
+    );
+  }
+
+  Widget _buildBody(BuildContext context, bool playing) {
+    const info = TextStyle(fontSize: 20);
+    return SafeArea(
+      child: PageWidth(
         child: Column(
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
               child: Row(
                 children: [
-                  Text('⏱ ${formatDuration(_session.elapsed)}', style: info),
+                  const Icon(Icons.timer_outlined, size: 22),
+                  const SizedBox(width: 6),
+                  Text(formatDuration(_session.elapsed), style: info),
                   const Spacer(),
                   Text('Moves: ${_session.moves}', style: info),
                 ],

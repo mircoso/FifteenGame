@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../ads/ad_banner.dart';
 import '../app.dart';
+import 'donate_button.dart';
 
 class MenuPage extends StatelessWidget {
   const MenuPage({super.key, required this.services});
@@ -52,6 +53,7 @@ class MenuPage extends StatelessWidget {
                           button('Settings', Routes.settings),
                           button('Hit score', Routes.highScores),
                           button('About', Routes.about),
+                          const DonateButton(),
                         ],
                       ),
                     ),

@@ -1,0 +1,56 @@
+name: fifteen_game
+description: "Sliding-puzzle game (3x3, 4x4, 5x5)."
+publish_to: 'none'
+
+# build-name is versionName / CFBundleShortVersionString, build-number is
+# versionCode / CFBundleVersion. The Xamarin app on the stores shipped 1.0 (1).
+version: 2.0.0+2
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  google_mobile_ads: ^9.2.0
+  shared_preferences: ^2.5.6
+  package_info_plus: ^10.2.2
+  url_launcher: ^6.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/tiles/
+    - assets/icon/icon.png
+    - assets/fonts/LICENSE.txt
+  # Bundled so the web app neither needs the network for text nor sends
+  # requests to Google Fonts.
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto-Regular.ttf
+        - asset: assets/fonts/Roboto-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Roboto-Bold.ttf
+          weight: 700
+
+# dart run flutter_launcher_icons
+flutter_launcher_icons:
+  image_path: assets/icon/icon.png
+  android: true
+  ios: true
+  remove_alpha_ios: true
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: assets/icon/icon.png
+  adaptive_icon_foreground_inset: 18
+  web:
+    generate: true
+    image_path: assets/icon/icon.png
+    background_color: "#FFFFFF"
+    theme_color: "#6495ED"

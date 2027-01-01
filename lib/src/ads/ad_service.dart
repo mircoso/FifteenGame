@@ -22,8 +22,8 @@ class AdService {
 
   /// Gathers consent (showing the form if required), then starts the SDK.
   /// Safe to call more than once. Never throws: without consent or network
-  /// the game simply runs without ads. The web app has no ads at all: AdMob
-  /// only exists on Android and iOS.
+  /// the game simply runs without ads. AdMob only exists on Android and
+  /// iOS: the web page has its own banner (web/ads.js).
   Future<void> initialize() async {
     if (kIsWeb || _initializing || ready.value) return;
     _initializing = true;

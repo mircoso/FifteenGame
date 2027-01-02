@@ -15,7 +15,7 @@ If you publish a modified version:
 - use your own application ids (not `com.mircoso.*`) and your own AdMob and AdSense ids
   (`web_ads.json`)
 - do not suggest that it comes from, or is approved by, the original author
-- replace the PayPal link in `lib/src/ui/donate_button.dart`
+- replace the Ko-fi link in `lib/src/ui/donate_button.dart`
 - point the "Source code" link in `lib/src/ui/about_page.dart` at your source
 
 "Fifteen puzzle" and "15 puzzle" are the generic names of the game: anyone can use

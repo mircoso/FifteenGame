@@ -16,6 +16,7 @@ bool _skip(String path) =>
     const {
       '_headers',
       'BingSiteAuth.xml',
+      'og-image.png',
       'robots.txt',
       'sitemap.xml',
       'sw.js',
